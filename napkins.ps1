@@ -72,19 +72,62 @@ Class Record {
 # Основное окно
 [xml]$XAMLWindowMain = @"
 <Window
-xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-x:Name="Window_Main" Title="napkins" Height="32" Width="186" ResizeMode="CanMinimize"  WindowStyle="None" BorderThickness="0" AllowsTransparency="True" Background="Transparent" Topmost="True" WindowStartupLocation="CenterScreen" Opacity="1" SnapsToDevicePixels="True">
-    <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="0" ResizeBorderThickness="5"/>
-    </WindowChrome.WindowChrome>
-    <Border x:Name="WindowMain_Border" CornerRadius="16" BorderBrush="#FF959A9A" BorderThickness="1,0.5,1,0.5" Background="#FFDFECEE" Margin="0,0,0,0" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+    x:Name="Window_Main"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="napkins"
+    Width="186"
+    Height="32"
+    ResizeMode="CanMinimize"
+    WindowStyle="None"
+    AllowsTransparency="True"
+    Background="Transparent"
+    Topmost="True"
+    WindowStartupLocation="CenterScreen">
+
+    <Border
+        x:Name="WindowMain_Border"
+        CornerRadius="16"
+        BorderThickness="1"
+        BorderBrush="#50FFFFFF">
+
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+
+                <GradientStop Color="#FFFFFF" Offset="0"/>
+                <GradientStop Color="#FAFAFA" Offset="0.35"/>
+                <GradientStop Color="#D5D5D5" Offset="0.85"/>
+                <GradientStop Color="#B6B6B6" Offset="1"/>
+
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Border.Effect>
+            <DropShadowEffect
+                BlurRadius="20"
+                ShadowDepth="0"
+                Opacity="0.20"
+                Color="#000000"/>
+        </Border.Effect>
+
         <Grid x:Name="WindowMain_Grid">
-            <TextBox x:Name="TextboxPattern" TextWrapping="Wrap" Text="" VerticalAlignment="Center" Height="31" BorderThickness="0" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" Margin="15,0,15,0" Width="154"/>
+
+            <TextBox
+                x:Name="TextboxPattern"
+                Margin="15,0,15,0"
+                BorderThickness="0"
+                Background="Transparent"
+                Foreground="#202020"
+                FontSize="13"
+                VerticalContentAlignment="Center"
+                HorizontalContentAlignment="Left"
+                TextWrapping="NoWrap"
+                CaretBrush="#4C8DFF"/>
+
         </Grid>
+
     </Border>
+
 </Window>
 "@
 
